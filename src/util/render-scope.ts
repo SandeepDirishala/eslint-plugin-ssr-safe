@@ -282,6 +282,21 @@ export function isBrowserGuarded(node: Node): boolean {
 }
 
 /**
+ * TypeScript's scope manager records type annotations as references. Those
+ * names are erased before the code ever runs, so `useRef<HTMLElement>(null)`
+ * must not be mistaken for touching the DOM. The flags are absent when the
+ * parser is plain JavaScript, where every reference is a value reference.
+ */
+function isValueReference(reference: Scope.Reference): boolean {
+  const flags = reference as unknown as {
+    isTypeReference?: boolean
+    isValueReference?: boolean
+  }
+  if (flags.isTypeReference === true) return false
+  return flags.isValueReference !== false
+}
+
+/**
  * Every reference to one of `names` that resolves to a global rather than to a
  * local binding, so that a variable the user named `location` is left alone.
  */
@@ -296,7 +311,7 @@ export function findGlobalReferences(
   const found: Node[] = []
 
   for (const reference of scope.through) {
-    if (names.has(reference.identifier.name)) {
+    if (names.has(reference.identifier.name) && isValueReference(reference)) {
       found.push(reference.identifier as unknown as Node)
     }
   }
@@ -306,7 +321,9 @@ export function findGlobalReferences(
     // A variable with definitions is the user's own, not the environment's.
     if (!variable || variable.defs.length > 0) continue
     for (const reference of variable.references) {
-      found.push(reference.identifier as unknown as Node)
+      if (isValueReference(reference)) {
+        found.push(reference.identifier as unknown as Node)
+      }
     }
   }
 

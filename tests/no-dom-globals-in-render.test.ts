@@ -86,6 +86,11 @@ ruleTester.run('no-dom-globals-in-render', rule, {
         return document.title
       }
     `,
+    // A browser-only entry file opts out of the module-scope check.
+    {
+      code: `const appElement = document`,
+      options: [{ checkModuleScope: false }],
+    },
   ],
 
   invalid: [
@@ -151,6 +156,26 @@ ruleTester.run('no-dom-globals-in-render', rule, {
         }
       `,
       errors: [{ messageId: 'inRender', data: { name: 'document' } }],
+    },
+    // Turning off the module-scope check leaves render checks in place.
+    {
+      code: `
+        function Page() {
+          return <div>{window.innerWidth}</div>
+        }
+      `,
+      options: [{ checkModuleScope: false }],
+      errors: [{ messageId: 'inRender', data: { name: 'window' } }],
+    },
+    // A global added by configuration.
+    {
+      code: `
+        function Page() {
+          return <div>{__BROWSER_FLAG__}</div>
+        }
+      `,
+      options: [{ additionalGlobals: ['__BROWSER_FLAG__'] }],
+      errors: [{ messageId: 'inRender', data: { name: '__BROWSER_FLAG__' } }],
     },
     // Array callbacks are invoked while rendering.
     {

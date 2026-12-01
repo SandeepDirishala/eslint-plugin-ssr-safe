@@ -24,6 +24,9 @@ const rule: Rule.RuleModule = {
             type: 'array',
             items: { type: 'string' },
           },
+          checkModuleScope: {
+            type: 'boolean',
+          },
         },
         additionalProperties: false,
       },
@@ -38,8 +41,13 @@ const rule: Rule.RuleModule = {
 
   create(context) {
     const options = context.options[0] as
-      | { additionalGlobals?: string[] }
+      | { additionalGlobals?: string[]; checkModuleScope?: boolean }
       | undefined
+
+    // Entry files that only ever load in a browser still read globals at
+    // module scope on purpose. Teams with such files turn this off rather than
+    // give up the render checks.
+    const checkModuleScope = options?.checkModuleScope ?? true
 
     const names = new Set(BROWSER_ONLY_GLOBALS)
     for (const extra of options?.additionalGlobals ?? []) {
@@ -60,6 +68,7 @@ const rule: Rule.RuleModule = {
 
           const phase = getRenderPhase(reference)
           if (phase === null) continue
+          if (phase === 'module' && !checkModuleScope) continue
 
           context.report({
             node: reference,

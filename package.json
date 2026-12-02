@@ -30,7 +30,9 @@
   },
   "scripts": {
     "build": "tsc --project tsconfig.build.json",
-    "test": "tsc --project tsconfig.json && node --test .build/tests/",
+    "build:tests": "tsc --project tsconfig.json",
+    "test": "npm run build:tests && node scripts/run-tests.js",
+    "test:compiled": "node scripts/run-tests.js",
     "typecheck": "tsc --project tsconfig.json --noEmit"
   },
   "devDependencies": {

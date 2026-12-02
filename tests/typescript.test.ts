@@ -1,19 +1,8 @@
-import { RuleTester } from 'eslint'
-import { describe, it } from 'node:test'
 import * as parser from '@typescript-eslint/parser'
 import rule from '../src/rules/no-dom-globals-in-render'
+import { createRuleTester } from './helpers/rule-tester'
 
-RuleTester.describe = describe
-RuleTester.it = it
-
-const ruleTester = new RuleTester({
-  languageOptions: {
-    parser,
-    ecmaVersion: 2022,
-    sourceType: 'module',
-    parserOptions: { ecmaFeatures: { jsx: true } },
-  },
-})
+const ruleTester = createRuleTester({ parser })
 
 ruleTester.run('no-dom-globals-in-render (typescript)', rule, {
   valid: [

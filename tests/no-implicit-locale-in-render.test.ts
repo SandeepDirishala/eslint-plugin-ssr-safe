@@ -1,17 +1,7 @@
-import { RuleTester } from 'eslint'
-import { describe, it } from 'node:test'
 import rule from '../src/rules/no-implicit-locale-in-render'
+import { createRuleTester } from './helpers/rule-tester'
 
-RuleTester.describe = describe
-RuleTester.it = it
-
-const ruleTester = new RuleTester({
-  languageOptions: {
-    ecmaVersion: 2022,
-    sourceType: 'module',
-    parserOptions: { ecmaFeatures: { jsx: true } },
-  },
-})
+const ruleTester = createRuleTester()
 
 ruleTester.run('no-implicit-locale-in-render', rule, {
   valid: [

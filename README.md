@@ -40,7 +40,7 @@ export default [
 
 ## Rules
 
-### `no-dom-globals-in-render`
+### [`no-dom-globals-in-render`](docs/rules/no-dom-globals-in-render.md)
 
 Browser globals do not exist while the server renders. Reading one throws, and reading it conditionally produces markup the client cannot reproduce.
 
@@ -56,7 +56,7 @@ Options:
 - `checkModuleScope` (default `true`) — also report globals read when the module is imported. Set to `false` in entry files that only ever load in a browser.
 - `additionalGlobals` — extra names to treat as browser-only.
 
-### `no-nondeterministic-render`
+### [`no-nondeterministic-render`](docs/rules/no-nondeterministic-render.md)
 
 `Date.now()`, `new Date()`, `Math.random()` and `crypto.randomUUID()` return a different value on the server than in the browser, so the two renders disagree.
 
@@ -67,7 +67,7 @@ function Greeting() {
 }
 ```
 
-### `no-implicit-locale-in-render`
+### [`no-implicit-locale-in-render`](docs/rules/no-implicit-locale-in-render.md)
 
 `toLocaleDateString()` and friends fall back to the host's locale and time zone. A server in UTC and a browser in Asia/Kolkata format the same date differently, so this breaks only for users outside the deployment's region — which is why it survives review.
 

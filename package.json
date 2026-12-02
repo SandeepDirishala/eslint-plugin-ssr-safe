@@ -14,11 +14,21 @@
     "server-side-rendering"
   ],
   "license": "MIT",
+  "author": "Sandeep Dirishala",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SandeepDirishala/eslint-plugin-ssr-safe.git"
+  },
+  "bugs": {
+    "url": "https://github.com/SandeepDirishala/eslint-plugin-ssr-safe/issues"
+  },
+  "homepage": "https://github.com/SandeepDirishala/eslint-plugin-ssr-safe#readme",
   "type": "commonjs",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "files": [
     "dist",
+    "src",
     "README.md",
     "LICENSE"
   ],
@@ -33,12 +43,16 @@
     "build:tests": "tsc --project tsconfig.json",
     "test": "npm run build:tests && node scripts/run-tests.js",
     "test:compiled": "node scripts/run-tests.js",
-    "typecheck": "tsc --project tsconfig.json --noEmit"
+    "typecheck": "tsc --project tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@types/node": "^22.10.2",
     "@typescript-eslint/parser": "^8.74.0",
     "eslint": "^10.16.0",
-    "typescript": "^5.7.2"
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.74.0"
   }
 }

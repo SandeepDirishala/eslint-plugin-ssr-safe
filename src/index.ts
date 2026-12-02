@@ -9,11 +9,16 @@ const rules: Record<string, Rule.RuleModule> = {
   'no-nondeterministic-render': noNondeterministicRender,
 }
 
+// Read rather than duplicated, so a release cannot ship a plugin that reports
+// a different version than the package it came from. ESLint surfaces this in
+// `--print-config` and in cache keys.
+const { name, version } = require('../package.json') as {
+  name: string
+  version: string
+}
+
 const plugin = {
-  meta: {
-    name: 'eslint-plugin-ssr-safe',
-    version: '0.1.0',
-  },
+  meta: { name, version },
   rules,
   configs: {} as Record<string, Linter.Config>,
 } satisfies ESLint.Plugin

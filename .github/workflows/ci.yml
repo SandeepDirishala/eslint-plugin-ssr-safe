@@ -26,8 +26,11 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm run lint
       - run: npm run typecheck
       - run: npm run build
+      - name: Check the published tarball
+        run: npm pack --dry-run
 
   test:
     # The plugin is compiled once against its pinned ESLint types, then the

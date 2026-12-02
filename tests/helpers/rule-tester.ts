@@ -1,6 +1,7 @@
 import { createRequire } from 'node:module'
 import { describe, it } from 'node:test'
-import { ESLint, Linter, RuleTester } from 'eslint'
+import { ESLint, RuleTester } from 'eslint'
+import type { Linter } from 'eslint'
 
 /**
  * ESLint 8 ships the flat-config rule tester under an unstable entry point,
